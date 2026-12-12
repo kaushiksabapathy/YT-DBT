@@ -1,0 +1,10 @@
+.databricks/
+.venv/
+.env
+.env.*
+__pycache__/
+*.pyc
+profiles.yml
+target/
+logs/
+dbt_packages/

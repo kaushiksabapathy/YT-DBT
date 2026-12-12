@@ -1,0 +1,21 @@
+resources:
+  jobs:
+
+    youtube_job:
+
+      name: youtube_${var.environment}_job
+
+      max_concurrent_runs: 1
+
+      tasks:
+
+        - task_key: environment_test
+
+          notebook_task:
+
+            notebook_path: ../src/notebooks/environment_test.py
+
+            base_parameters:
+              environment: ${var.environment}
+              catalog: ${var.catalog}
+              secret_scope: ${var.secret_scope}

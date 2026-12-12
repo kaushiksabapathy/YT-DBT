@@ -1,0 +1,40 @@
+bundle:
+  name: Youtube_Analytics
+
+include:
+  - resources/*.yml
+
+variables:
+  environment:
+    description: Deployment environment
+
+  catalog:
+    description: Target Unity Catalog
+
+  secret_scope:
+    description: Environment secret scope
+
+targets:
+
+  dev:
+    default: true
+    mode: development
+
+    workspace:
+      host: https://dbc-a3defbc9-292b.cloud.databricks.com/
+
+    variables:
+      environment: dev
+      catalog: youtube_dev
+      secret_scope: youtube-dev-secrets
+
+  prod:
+    mode: production
+
+    workspace:
+      host: https://dbc-a3defbc9-292b.cloud.databricks.com/
+
+    variables:
+      environment: prod
+      catalog: youtube_prod
+      secret_scope: youtube-prod-secrets
