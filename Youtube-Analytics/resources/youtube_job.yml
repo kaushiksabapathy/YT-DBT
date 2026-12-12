@@ -12,10 +12,25 @@ resources:
         - task_key: environment_test
 
           notebook_task:
-
             notebook_path: ../src/notebooks/environment_test.py
 
             base_parameters:
               environment: ${var.environment}
               catalog: ${var.catalog}
               secret_scope: ${var.secret_scope}
+
+        - task_key: api_ingestion
+
+          depends_on:
+            - task_key: environment_test
+
+          notebook_task:
+            notebook_path: ../src/notebooks/api_ingestion.py
+
+            base_parameters:
+              environment: ${var.environment}
+              catalog: ${var.catalog}
+              secret_scope: ${var.secret_scope}
+              channel_handle: "@MrBeast"
+
+          max_retries: 0
