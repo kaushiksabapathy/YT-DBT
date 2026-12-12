@@ -1,0 +1,23 @@
+resources:
+  pipelines:
+
+    youtube_bronze:
+
+      name: youtube_${var.environment}_bronze
+
+      catalog: ${var.catalog}
+
+      schema: bronze
+
+      serverless: true
+
+      continuous: false
+
+      channel: CURRENT
+
+      configuration:
+        project.catalog: ${var.catalog}
+
+      libraries:
+        - file:
+            path: ../src/pipelines/bronze_pipeline.py
